@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team 3 오디세이</title>
+<meta name="description" content="Team 3 창의공학설계 2026-2 추억 기록: 학기 타임라인, 사진, 작업 일지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --sea:light-dark(#0d2f66,#071a3a);--sea2:light-dark(#164a96,#0d2b5c);
+ --paper:light-dark(#ffffff,#0b1f42);--ink:light-dark(#0c1a33,#eef3ff);--sub:light-dark(#4a5875,#a9b7d6);
+ --line:light-dark(#d8deea,#22396a);--clay:#c9976a;--box:#ffd400;--road:#15161a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);word-break:keep-all;font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,64px)}
+h2{font-size:clamp(32px,4.5vw,46px)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sea{background:var(--sea);color:#f3f7ff}
+.sea p{color:#c9d6f2}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;color:#f3f7ff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f;outline:none}
+nav b{font-family:"Do Hyeon";font-weight:400;font-size:20px;color:var(--box);margin-right:8px;padding:6px 0;flex:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:17px;max-width:34em;margin:18px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{border:1.5px solid var(--box);color:var(--box);padding:4px 10px;font-size:14px}
+.scene{width:100%;height:auto;border-radius:6px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#ffffff22;margin-top:clamp(28px,4vw,48px)}
+.nums div{background:var(--sea);padding:18px 16px 4px}
+.nums strong{display:block;font-family:"Do Hyeon";font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1;color:var(--box)}
+.nums span{font-size:14px;color:#c9d6f2}
+@media(max-width:640px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* timeline */
+.lead{color:var(--sub);max-width:40em;margin:12px 0 28px}
+.track{list-style:none;margin:0;padding:0;position:relative}
+.track::before{content:"";position:absolute;left:94px;top:6px;bottom:6px;width:10px;background:var(--road);border-radius:5px}
+.track::after{content:"";position:absolute;left:98px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 20px)}
+.track li{display:grid;grid-template-columns:80px 40px minmax(0,1fr);gap:0 0;padding:10px 0;position:relative}
+.track time{font-family:"Do Hyeon";font-size:22px;text-align:right;padding-right:6px;color:var(--sea2)}
+:root[data-theme=dark] .track time{color:#8fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track time{color:#8fb4ff}}
+.track i{width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--clay);margin:6px 0 0 11px;z-index:1}
+.track li.big i{background:var(--box);border-color:var(--road)}
+.track h3{font-size:24px;margin-top:2px}
+.track p{margin:4px 0 0;color:var(--sub);max-width:46em}
+.track .chip{display:inline-block;font-size:13px;padding:1px 8px;margin-left:8px;vertical-align:middle;border:1.5px solid var(--clay);color:var(--clay);font-family:"IBM Plex Sans KR"}
+.track li.big .chip{border-color:#b89600;color:#8a7000;background:#ffd40026}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track li.big .chip{color:var(--box)}}
+:root[data-theme=dark] .track li.big .chip{color:var(--box)}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gal figure{flex:0 0 min(86%,640px);scroll-snap-align:start;margin:0;background:#ffffff0d;border:1px solid #ffffff22;padding:12px}
+.gal img{width:100%;height:min(52vw,360px);object-fit:contain;background:#fff}
+.gal figcaption{font-size:15px;color:#c9d6f2;margin-top:10px}
+.galbar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.arrows{display:flex;gap:8px}
+button{font:inherit;cursor:pointer}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffff66;background:transparent;color:#fff;font-size:20px}
+.arrows button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--box);outline-offset:2px}
+
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.docs a{display:grid;gap:6px;padding:22px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
+.docs a:hover,.docs a:focus-visible{border-color:var(--box);outline:none;background:#ffd40014}
+.docs strong{font-family:"Do Hyeon";font-weight:400;font-size:28px;line-height:1.1}
+.docs span{color:var(--sub)}
+button{font:inherit;cursor:pointer}
+.arrows button:focus-visible{outline:3px solid var(--box);outline-offset:2px}
+footer{font-size:14px}
+footer a{color:var(--box)}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+
+<nav aria-label="섹션"><div class="wrap"><b>Team 3</b><a href="#journey">항해 일지</a><a href="#photos">사진</a><a href="#records">기록</a></div></nav>
+
+<header class="band sea">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Team 3의 오디세이</h1>
+    <p>2026년 2학기 창의공학설계. 물체 4종을 알아보는 Jetson에서 시작해, 바다 위 트랙을 달리며 조각상 앞에 멈추던 로보콘까지. 같이 밤새고, 고치고, 다시 출력했던 시간을 여기 모아 둡니다.</p>
+    <div class="tags"><span>Edge Vision</span><span>라인 트레이서</span><span>Manual 로봇 팔</span><span>Auto 로봇</span><span>로보콘 11/20</span></div>
+   </div>
+   <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="바다 경기장 트랙 위를 달리는 Auto 로봇과, 노란 검출 상자에 잡힌 조각상">
+    <defs>
+     <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5fb8"/><stop offset="1" stop-color="#0a2b63"/></linearGradient>
+     <linearGradient id="cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9ab7f"/><stop offset="1" stop-color="#a87550"/></linearGradient>
+    </defs>
+    <rect width="640" height="400" fill="url(#w)"/>
+    <g fill="none" stroke="#7fb2ff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round">
+     <path d="M20 60q20-10 40 0t40 0M420 40q20-10 40 0t40 0M520 330q20-10 40 0t40 0M40 350q20-10 40 0t40 0M300 120q15-8 30 0t30 0M560 160q15-8 30 0t30 0"/>
+    </g>
+    <path d="M-20 300 C 120 300 150 190 280 190 S 470 280 520 200 S 600 80 680 90" fill="none" stroke="#15161a" stroke-width="64" stroke-linecap="round"/>
+    <path d="M-20 300 C 120 300 150 190 280 190 S 470 280 520 200 S 600 80 680 90" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="470" cy="132" rx="46" ry="11" fill="#06183a" opacity=".5"/>
+    <ellipse cx="462" cy="126" rx="42" ry="12" fill="#f4f4f4"/>
+    <ellipse cx="462" cy="122" rx="34" ry="9" fill="#b88760"/>
+    <path d="M440 122 v-30 q0-10 10-12 h24 q10 2 10 12 v30z" fill="url(#cl)"/>
+    <path d="M444 90 q18-40 36 0z" fill="#c08a5e"/>
+    <circle cx="462" cy="58" r="13" fill="url(#cl)"/>
+    <path d="M452 64 q10 22 20 0" fill="#a87550"/>
+    <path d="M478 92 q14 4 16 -6" stroke="#b07a52" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="420" y="34" width="86" height="110" fill="none" stroke="#ffd400" stroke-width="4"/>
+    <rect x="420" y="12" width="120" height="24" fill="#ffd400"/>
+    <text x="428" y="30" font-family="IBM Plex Sans KR, sans-serif" font-size="15" font-weight="600" fill="#0c1a33">Team 3 0.99</text>
+    <g class="bob">
+     <g transform="translate(232 160) rotate(-6)">
+      <rect x="-4" y="46" width="112" height="10" rx="5" fill="#000" opacity=".35"/>
+      <rect x="6" y="-6" width="20" height="18" rx="3" fill="#2a2d35"/>
+      <rect x="64" y="-6" width="20" height="18" rx="3" fill="#2a2d35"/>
+      <rect x="0" y="6" width="100" height="36" rx="6" fill="#e9edf5"/>
+      <rect x="0" y="6" width="100" height="10" rx="5" fill="#ffffff"/>
+      <rect x="8" y="34" width="22" height="18" rx="4" fill="#2a2d35"/><rect x="70" y="34" width="22" height="18" rx="4" fill="#2a2d35"/>
+      <g stroke="#6b7080" stroke-width="2"><path d="M12 38l14 10M74 38l14 10"/></g>
+      <rect x="42" y="-30" width="6" height="40" fill="#8a909c"/>
+      <rect x="34" y="-42" width="30" height="16" rx="3" fill="#1b1d22"/>
+      <circle cx="58" cy="-34" r="5" fill="#3d7bff"/><circle cx="58" cy="-34" r="2" fill="#bcd4ff"/>
+      <rect x="18" y="18" width="28" height="12" rx="2" fill="#76b900"/>
+     </g>
+    </g>
+    <path d="M300 136 L 418 92" stroke="#ffd400" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/>
+   </svg>
+  </div>
+  <div class="nums" aria-label="숫자로 보는 우리 팀">
+   <div><strong>8종</strong><span>로보콘 조각상 인식</span></div>
+   <div><strong>3,064장</strong><span>최종 인식 모델 학습 사진</span></div>
+   <div><strong>v06→v13</strong><span>하루 만에 고친 팔 펌웨어</span></div>
+   <div><strong>R124</strong><span>로보콘에 나간 팔 리비전</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="journey">
+ <div class="wrap">
+  <h2>항해 일지</h2>
+  <p class="lead">9월 첫 수업부터 12월 최종 보고서까지, 팀이 같이 지나온 정거장들. 노란 점은 평가·경기 날입니다.</p>
+  <ol class="track" id="track"></ol>
+ </div>
+</section>
+
+<section class="band sea" id="photos">
+ <div class="wrap">
+  <div class="galbar">
+   <div><h2>그때 그 장면</h2><p>경기장에서 찍은 검출 화면, 직접 쥐고 움직이던 리더 암, 그리고 여러 번 갈아엎은 팔.</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="이전 사진">‹</button><button type="button" id="next" aria-label="다음 사진">›</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="사진 모음">
+   <figure><img src="media/yolo_statue_detection.webp" alt="바다 경기장 위 조각상을 YOLO가 검출한 화면 세 장" loading="lazy"><figcaption>경기장 영상에서 뽑은 프레임으로 학습한 결과. Siren, Cyclopes, Calypso, Laestrygonians가 노란 상자에 잡혔다.</figcaption></figure>
+   <figure><img src="media/leader_arms.webp" alt="손에 쥔 리더 암 실물 사진과 피스톨 그립 리더 CAD" loading="lazy"><figcaption>텔레오퍼레이션 리더 암. 왼쪽이 실물, 오른쪽이 피스톨 그립 버전 CAD.</figcaption></figure>
+   <figure><img src="media/arm_evolution_3gen.webp" alt="로봇 팔 세 세대: MDF 와이어 팔, 알루미늄 프레임 와이어 팔, 직결 트러스 팔" loading="lazy"><figcaption>팔의 세 세대. 와이어 팔에서 시작해 결국 와이어를 없앤 직결 트러스로.</figcaption></figure>
+   <figure><img src="media/r124_arm_vjaw.webp" alt="AL_R124 직결 팔과 V자 그리퍼 CAD" loading="lazy"><figcaption>AL_R124. 로보콘에서는 이 팔에 팀원이 설계한 그리퍼를 달고 나갔다.</figcaption></figure>
+   <figure><img src="media/teleop_architecture.webp" alt="리더와 팔로워를 블루투스로 잇는 텔레오퍼레이션 구조도" loading="lazy"><figcaption>리더 → OpenRB-150 → 블루투스 → 팔로워. 이 선 하나 맞추려고 보낸 밤들.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="records">
+ <div class="wrap">
+  <h2>기록 보관함</h2>
+  <p class="lead">날짜별 작업 기록과 로봇 팔이 바뀌어 온 과정을 그대로 옮겨 두었습니다.</p>
+  <div class="docs">
+   <a href="https://github.com/hoon67/team3-odyssey/blob/main/records/engineering-log.md"><strong>작업 일지</strong><span>9/19 ~ 11/19, HW2 · HW3 · 로보콘 · 보고서를 날짜순으로</span></a>
+   <a href="https://github.com/hoon67/team3-odyssey/blob/main/records/design-iterations.md"><strong>로봇 팔 리비전 이야기</strong><span>V04에서 AL_R124까지 약 30번의 설계 변경</span></a>
+  </div>
+ </div>
+</section>
+
+<footer class="band sea">
+ <div class="wrap">
+  <p>서울대학교 기계공학부 창의공학설계 2026-2 · Team 3. 날짜와 수치는 팀 작업 기록에서 옮겼고, 평가 점수는 기록이 없어 적지 않았습니다.</p>
+ </div>
+</footer>
+
+<script>
+{
+const stops=[
+ {d:"9/19",t:"창의공학설계 첫 출항",p:"한 학기 항해 시작. 첫 과제는 각자 만드는 1-액추에이터 그리퍼(10/2 평가)."},
+ {d:"10/15",t:"HW2: Jetson으로 물체 인식",c:"HW2",p:"Orin Nano에서 4종 물체를 알아보고 5초 유지 판정. Blender로 합성 사진 5,000장 넘게 만들어 학습."},
+ {d:"10/20",t:"TensorRT 엔진 30.4 fps",c:"HW2",p:"Jetson에 올린 모델을 엔진으로 바꿔 화면 없이 초당 30프레임."},
+ {d:"10/23",t:"실물 사진으로 다시 학습",c:"HW2",p:"직접 찍은 3,261장을 걸러 2,185장. team3_real_v2가 검증 사진 232장을 전부 맞혔다."},
+ {d:"10/29",t:"라인 트레이서 실차 주행",c:"HW2",p:"주행 영상 돌려 보며 선 끝에서 안 서는 문제 찾기. 조각상 3D 모델 찾아 헤매던 날이기도."},
+ {d:"11/1",t:"HW3 Manual 로봇 팔 출발",c:"HW3",p:"V04 팀 배포본, 57종 114개 부품. 39쪽짜리 조립 가이드와 12분 조립 영상."},
+ {d:"11/6",t:"성능평가 1 · 펌웨어 마라톤",c:"평가",b:1,p:"텔레오퍼레이션이 안 움직여서 실물 앞에서 v06부터 v13까지. 홈 기준, 손목 방향, 어깨 각도, 힘 풀림을 하나씩."},
+ {d:"11/9",t:"조각상 8종, 블라인드 오류 0",c:"로보콘",p:"경기장 영상 11개로 만든 robocon_real_v3. 학습에 안 쓴 24장 채점에서 하나도 안 틀렸다."},
+ {d:"11/12",t:"Auto 로봇 조향 서보 잡기",c:"로보콘",p:"급회전·과부하를 실물에서 보고 최대각을 75°에서 68°로. 곡선 이탈과 저속 문제도 같이."},
+ {d:"11/13",t:"성능평가 2",c:"평가",b:1,p:"두 번째 성능평가. 화면 전송이 느리던 것도 이날 손봤다."},
+ {d:"11/14",t:"AL_R124 팔 최종본 전달",c:"HW3",p:"와이어를 없앤 직결 트러스 팔. 172개 파일 패키지를 팀에 넘김."},
+ {d:"11/18",t:"arm → go",c:"로보콘",p:"모델을 미리 띄워 두고 출발 신호만 기다리게. 첫 출발까지 약 6초."},
+ {d:"11/20",t:"로보콘",c:"경기",b:1,p:"트랙을 돌며 조각상 앞에 서고, Manual 로봇이 집어 올리고. 팀 안에서 나온 한 줄 평은 ‘성능에는 문제 없었다’."},
+ {d:"12/4",t:"최종 보고서 제출",c:"마무리",b:1,p:"각자 쓴 원고를 하나로 합쳐서 제출. 항해 끝."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("track").innerHTML=stops.map(s=>`<li class="${s.b?"big":""}"><time>${s.d}</time><i></i><div><h3>${s.t}${s.c?`<span class="chip">${s.c}</span>`:""}</h3><p>${s.p}</p></div></li>`).join("");
+
+const gal=document.getElementById("gal");
+const step=dir=>{const f=gal.querySelector("figure");gal.scrollBy({left:dir*((f?.offsetWidth||300)+16),behavior:"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}if(e.key==="ArrowRight"){e.preventDefault();step(1)}});
+
+}
+</script>
+</body>
+</html>
